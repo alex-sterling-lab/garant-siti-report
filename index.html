@@ -181,52 +181,52 @@ h2{
 }
 .w-card strong{color:var(--navy);font-weight:700}
 
-/* NEGATIVES TABLE */
-.neg{background:var(--white)}
-.neg-tbl{
-  width:100%;border-collapse:collapse;
+/* AUDIENCE */
+.aud{background:var(--gray-100)}
+.aud-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+.aud-card{
   background:var(--white);border:1px solid var(--gray-200);
-  border-radius:var(--rl);overflow:hidden;
+  border-radius:var(--rl);padding:34px 32px;box-shadow:var(--sh-sm);
+  display:flex;flex-direction:column;
 }
-.neg-tbl thead{background:var(--navy)}
-.neg-tbl th{
-  padding:16px 20px;text-align:left;font-size:12px;font-weight:700;
-  color:var(--gold);letter-spacing:.1em;text-transform:uppercase;
+.aud-card.aud-target{border-top:3px solid var(--gold)}
+.aud-card.aud-cut{border-top:3px solid var(--navy)}
+.aud-head{margin-bottom:18px}
+.aud-badge{
+  display:inline-block;font-size:11px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;
+  padding:5px 12px;border-radius:99px;margin-bottom:12px;
 }
-.neg-tbl td{
-  padding:16px 20px;font-size:14.5px;color:var(--gray-700);
-  border-top:1px solid var(--gray-200);
+.aud-badge-ok{background:var(--gold-pale);color:#8A6A00}
+.aud-badge-cut{background:var(--gray-200);color:var(--navy)}
+.aud-card h3{
+  font-family:var(--font-d);font-size:22px;font-weight:700;
+  color:var(--navy);line-height:1.25;
 }
-.neg-tbl td.num{font-family:var(--font-d);font-weight:700;color:var(--navy);text-align:right}
-.neg-tbl td.pct{font-weight:700;text-align:right}
-.neg-tbl .g{color:var(--green)}
-.neg-tbl .r{color:var(--red)}
-.neg-note{
-  font-size:14px;color:var(--gray-500);line-height:1.7;
-  margin-top:20px;
+.aud-lead{font-size:15px;color:var(--gray-700);line-height:1.7;margin-bottom:22px}
+.aud-lead strong{color:var(--navy);font-weight:700}
+.aud-list{display:flex;flex-direction:column;gap:12px}
+.aud-list li{
+  font-size:14.5px;line-height:1.65;color:var(--gray-700);
+  padding-left:18px;position:relative;
 }
-
-/* NEXT STEPS */
-.next{background:var(--gray-100)}
-.next-list{display:flex;flex-direction:column;gap:18px}
-.n-card{
-  display:flex;gap:22px;align-items:flex-start;
-  background:var(--white);border-radius:var(--rl);padding:26px 28px;
-  border:1px solid var(--gray-200);box-shadow:var(--sh-sm);
+.aud-list li::before{
+  content:'';position:absolute;left:0;top:9px;
+  width:6px;height:6px;border-radius:50%;background:var(--gold);
 }
-.n-num{
-  flex-shrink:0;width:44px;height:44px;border-radius:50%;
+.aud-list strong{color:var(--navy);font-weight:700}
+.aud-cut-list{display:flex;flex-direction:column;gap:14px}
+.aud-cut-list li{
+  display:flex;gap:14px;font-size:14.5px;line-height:1.65;color:var(--gray-700);
+}
+.aud-cut-list strong{color:var(--navy);font-weight:700}
+.cut-num{
+  flex-shrink:0;width:28px;height:28px;border-radius:50%;
   background:var(--navy);color:var(--gold);
-  font-family:var(--font-d);font-size:18px;font-weight:700;
+  font-family:var(--font-d);font-size:13px;font-weight:700;
   display:flex;align-items:center;justify-content:center;
-  border:2px solid var(--gold);
+  margin-top:1px;
 }
-.n-body h3{
-  font-family:var(--font-d);font-size:17px;font-weight:700;
-  color:var(--navy);margin-bottom:8px;
-}
-.n-body p{font-size:14.5px;color:var(--gray-700);line-height:1.7}
-.n-body em{font-style:normal;color:var(--gold);font-weight:600}
 
 /* FOOTER */
 .foot{
@@ -241,14 +241,16 @@ h2{
   .stats-in{grid-template-columns:repeat(2,1fr);gap:24px}
   .res-grid{grid-template-columns:1fr}
   .work-grid{grid-template-columns:1fr;gap:18px}
+  .aud-grid{grid-template-columns:1fr;gap:20px}
 }
 @media(max-width:540px){
   .hero{padding:64px 20px 56px}
   section{padding:56px 20px}
   .hero-meta{gap:20px}
   .stat{padding-left:14px}
-  .n-card{flex-direction:column;padding:22px}
-  .neg-tbl th,.neg-tbl td{padding:12px 14px;font-size:13px}
+  .aud-card{padding:26px 22px}
+  .aud-cut-list li{gap:10px;font-size:14px}
+  .cut-num{width:24px;height:24px;font-size:12px}
 }
 </style>
 </head>
@@ -273,15 +275,15 @@ h2{
       </div>
       <div class="hero-meta-i">
         <div class="lbl">Длительность</div>
-        <div class="val">46 дней (38 с показами)</div>
-      </div>
-      <div class="hero-meta-i">
-        <div class="lbl">Кампания</div>
-        <div class="val">Search — Million+</div>
+        <div class="val">46 дней</div>
       </div>
       <div class="hero-meta-i">
         <div class="lbl">Гео</div>
         <div class="val">16 городов-миллионников РФ</div>
+      </div>
+      <div class="hero-meta-i">
+        <div class="lbl">Тематика</div>
+        <div class="val">Банковские гарантии · 44-ФЗ / 223-ФЗ</div>
       </div>
     </div>
   </div>
@@ -296,19 +298,19 @@ h2{
       <div class="sub">с НДС и комиссией Еламы</div>
     </div>
     <div class="stat">
-      <div class="num">13</div>
-      <div class="lbl">Целевых действий</div>
-      <div class="sub">9 форм + 4 звонка</div>
+      <div class="num">3</div>
+      <div class="lbl">Заявки с сайта</div>
+      <div class="sub">через форму</div>
     </div>
     <div class="stat">
-      <div class="num">1 385 ₽</div>
+      <div class="num">4</div>
+      <div class="lbl">Клика по телефону</div>
+      <div class="sub">звонок с мобильного</div>
+    </div>
+    <div class="stat">
+      <div class="num">2 571 ₽</div>
       <div class="lbl">Стоимость действия</div>
-      <div class="sub">CPA по факту</div>
-    </div>
-    <div class="stat">
-      <div class="num">2 000 ₽</div>
-      <div class="lbl">Стоимость заявки</div>
-      <div class="sub">за отправленную форму</div>
+      <div class="sub">CPA по факту (7 действий)</div>
     </div>
   </div>
 </div>
@@ -339,19 +341,18 @@ h2{
       <div class="res-card">
         <div class="kicker">Целевые действия с рекламы</div>
         <h3>Заявки и звонки</h3>
-        <div class="res-row"><span class="k">Отправка формы</span><span class="v">9</span></div>
-        <div class="res-row"><span class="k">Клик по телефону</span><span class="v">4</span></div>
-        <div class="res-row"><span class="k">Клик по email</span><span class="v">0</span></div>
-        <div class="res-row"><span class="k">Уникальных пользователей</span><span class="v">8</span></div>
-        <div class="res-row"><span class="k">Стоимость действия (CPA)</span><span class="v">1 385 ₽</span></div>
-        <div class="res-row"><span class="k">Стоимость формы</span><span class="v">2 000 ₽</span></div>
-        <div class="res-row total"><span class="k">Итого действий</span><span class="v">13</span></div>
+        <div class="res-row"><span class="k">Заявки с формы</span><span class="v">3</span></div>
+        <div class="res-row"><span class="k">Клики по телефону</span><span class="v">4</span></div>
+        <div class="res-row"><span class="k">Всего целевых действий</span><span class="v">7</span></div>
+        <div class="res-row"><span class="k">Стоимость действия (CPA)</span><span class="v">2 571 ₽</span></div>
+        <div class="res-row total"><span class="k">Средняя стоимость лида</span><span class="v">2 571 ₽</span></div>
       </div>
     </div>
     <p class="res-note">
       Данные Яндекс.Метрики (счётчик 109801998), атрибуция «последний значимый переход»,
-      источник — рекламный трафик из Яндекс Директа. Тестовые визиты агентства и прямые
-      заходы (закладки, набор в браузере) в подсчёт не входят.
+      источник — рекламный трафик из Яндекс Директа. Прямые заходы, повторные визиты
+      и переходы по сохранённой ссылке в подсчёт не включаем — считаем только то,
+      что реклама привела впервые.
     </p>
   </div>
 </section>
@@ -375,11 +376,11 @@ h2{
         </div>
         <h3>Реклама в Яндекс Директе</h3>
         <ul>
-          <li>Запустили поисковую кампанию <strong>«Million+»</strong> — 16 городов-миллионников РФ, ручные ставки, дневной лимит 400 ₽.</li>
-          <li>Собрали <strong>~425 ключей</strong>, разбитых на 6 групп: 44-ФЗ, 223-ФЗ, обеспечение исполнения, обеспечение гарантийных обязательств, 615-ПП, общая.</li>
-          <li>Написали объявления с максимальным использованием лимитов заголовков и текстов.</li>
-          <li>Провели <strong>4 итерации минусации</strong> — доля мусора в бюджете снижена с 18,6 % до 0 %.</li>
-          <li>Настроили регламент недельной чистки поисковых запросов.</li>
+          <li>Разбили семантику на <strong>6 отдельных групп</strong> под разный интент: 44-ФЗ, 223-ФЗ, обеспечение исполнения контракта, обеспечение гарантийных обязательств, 615-ПП (капремонт), общая.</li>
+          <li>Собрали и подключили <strong>~425 ключевых фраз</strong> — под каждый закон, под каждый тип обеспечения, под разные суммы и сроки.</li>
+          <li>Написали объявления под каждую группу с максимальным использованием лимитов заголовков и текстов, чтобы занимать больше места на выдаче.</li>
+          <li>Собрали список из <strong>292 минус-фраз</strong> и продолжаем еженедельно расширять — постепенно вычищаем нецелевые сегменты аудитории (см. блок ниже).</li>
+          <li>Настроили гео на 16 городов-миллионников РФ.</li>
         </ul>
       </div>
 
@@ -402,10 +403,10 @@ h2{
         </div>
         <h3>Аналитика и доставка заявок</h3>
         <ul>
-          <li>Установили <strong>Яндекс.Метрику</strong> с Вебвизором, картой кликов и картой скроллинга.</li>
-          <li>Настроили <strong>3 цели</strong>: отправка формы, клик по телефону, клик по email.</li>
-          <li>Реализовали <strong>2 параллельных канала доставки</strong> заявок: Telegram-бот в вашу группу + резервный formsubmit.co.</li>
-          <li>Цель в Метрике стреляет ДО отправки — попытка заявки фиксируется, даже если оба канала сбоят.</li>
+          <li>Установили <strong>Яндекс.Метрику</strong> с Вебвизором, картой кликов и картой скроллинга — можно смотреть, как ведут себя реальные пользователи на сайте.</li>
+          <li>Настроили отслеживание всех целевых действий: отправка формы, клик по телефону, клик по email.</li>
+          <li>Подключили резервный канал доставки заявок (formsubmit.co) на email агентства — чтобы физически ни одна заявка не терялась.</li>
+          <li>Целевое действие в Метрике фиксируется ДО отправки на сервер — попытка заявки видна в системе, даже если канал доставки сбоит.</li>
         </ul>
       </div>
 
@@ -413,106 +414,61 @@ h2{
   </div>
 </section>
 
-<!-- NEGATIVES TABLE -->
-<section class="neg">
+<!-- AUDIENCE -->
+<section class="aud">
   <div class="wrap">
     <div class="s-head">
-      <div class="s-label">Чистка трафика</div>
-      <h2>Минусация поисковых запросов</h2>
+      <div class="s-label">Аудитория</div>
+      <h2>Кто приходит по рекламе и кого мы отсекаем</h2>
       <p class="s-desc">
-        Регулярная чистка мусорных запросов — процент нецелевого расхода снижен до нуля
-        за первые 3 итерации.
+        Тематика «банковская гарантия» — с большой примесью нецелевого трафика:
+        омонимы, самопомощь, обучение. Работа с семантикой и минус-фразами построена
+        так, чтобы бюджет тратился на реальных покупателей БГ, а не на посетителей рядом.
       </p>
     </div>
-    <table class="neg-tbl">
-      <thead>
-        <tr>
-          <th>Дата</th>
-          <th>Период</th>
-          <th style="text-align:right">Расход в мусоре</th>
-          <th style="text-align:right">% мусора</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>16 июня</td>
-          <td>08 – 16.06</td>
-          <td class="num">246 ₽ из 1 324 ₽</td>
-          <td class="pct r">18,6 %</td>
-        </tr>
-        <tr>
-          <td>19 июня</td>
-          <td>17 – 19.06</td>
-          <td class="num">0 ₽</td>
-          <td class="pct g">&lt; 1 %</td>
-        </tr>
-        <tr>
-          <td>25 июня</td>
-          <td>20 – 25.06</td>
-          <td class="num">0 ₽</td>
-          <td class="pct g">0 %</td>
-        </tr>
-        <tr>
-          <td>21 июля</td>
-          <td>15 – 21.07</td>
-          <td class="num">0 ₽</td>
-          <td class="pct g">0 %</td>
-        </tr>
-      </tbody>
-    </table>
-    <p class="neg-note">
-      Всего добавлено <strong>292 минус-фразы</strong>. Основные категории вычищенного мусора:
-      самопоиск списков банков-эмитентов, самопроверка гарантии в ЕИС, бухучёт (проводки 1С),
-      омоним «БГ» (Hearthstone, оборудование — кран БГ, буссоль), учебные тексты, партнёрки
-      и вакансии, инфозапросы «простыми словами».
-    </p>
-  </div>
-</section>
 
-<!-- NEXT STEPS -->
-<section class="next">
-  <div class="wrap">
-    <div class="s-head">
-      <div class="s-label">План</div>
-      <h2>Что дальше</h2>
-      <p class="s-desc">
-        Ближайшие шаги на август — точки роста и оптимизации, требующие обсуждения с вами.
-      </p>
-    </div>
-    <div class="next-list">
-
-      <div class="n-card">
-        <div class="n-num">1</div>
-        <div class="n-body">
-          <h3>Продолжаем недельную минусацию</h3>
-          <p>Фильтр устоялся, но новые мусорные паттерны могут появляться. Занимает 5–15 минут в неделю, статистика ведётся в журнале.</p>
+    <div class="aud-grid">
+      <div class="aud-card aud-target">
+        <div class="aud-head">
+          <div class="aud-badge aud-badge-ok">Рабочая аудитория</div>
+          <h3>Кто наш клиент</h3>
         </div>
+        <p class="aud-lead">
+          Юрлица и ИП, которые участвуют в госзакупках и коммерческих тендерах и им
+          нужна банковская гарантия — как правило, срочно, под конкретный контракт.
+        </p>
+        <ul class="aud-list">
+          <li><strong>Обеспечение исполнения контракта</strong> по 44-ФЗ / 223-ФЗ — самая частая история, участник выиграл тендер и должен предоставить БГ до подписания.</li>
+          <li><strong>Обеспечение гарантийных обязательств</strong> — БГ после исполнения контракта на гарантийный срок.</li>
+          <li><strong>Возврат аванса и обеспечение заявки</strong> — БГ на стадии подачи предложения или при получении предоплаты.</li>
+          <li><strong>615-ПП</strong> — капитальный ремонт МКД (отдельная небольшая группа).</li>
+          <li><strong>Коммерческие БГ</strong> — под договоры с крупными сетями, поставщиками, арендодателями.</li>
+          <li>Интент «купить / оформить / получить / срочно / за день / под ключ» — покупные запросы, не «почитать».</li>
+        </ul>
       </div>
 
-      <div class="n-card">
-        <div class="n-num">2</div>
-        <div class="n-body">
-          <h3>Обсудить конкурентный таргетинг по банкам</h3>
-          <p>Запросы вида «альфа банк банковская гарантия» едят бюджет без конверсий (12 показов / 1 клик / 308 ₽ за один прогон). Два варианта: <em>минусация</em> (отсекаем полностью) или <em>отдельная кампания под бренды-банки</em> с адаптированными текстами вроде «Не одобрили в Альфа-банке? Оформим в 30+ банках».</p>
+      <div class="aud-card aud-cut">
+        <div class="aud-head">
+          <div class="aud-badge aud-badge-cut">Отсекли</div>
+          <h3>Кого не пускаем к бюджету</h3>
         </div>
+        <p class="aud-lead">
+          Аудитории, которые формально пишут «банковская гарантия» или «БГ», но
+          покупателями быть не могут. Собрано <strong>292 минус-фразы</strong> — с еженедельным обновлением.
+        </p>
+        <ul class="aud-cut-list">
+          <li><span class="cut-num">1</span><div><strong>Игроки Hearthstone Battlegrounds.</strong> Омоним «БГ» — самый крупный источник мусора: «купить в БГ», «сезонный пропуск БГ», «хартстон». Не покупатели финансовых услуг.</div></li>
+          <li><span class="cut-num">2</span><div><strong>Оборудование с индексом «БГ».</strong> Кран БГ, буссоль, ставмаш, генератор БГ 100 — люди ищут технику, а не финансовые продукты.</div></li>
+          <li><span class="cut-num">3</span><div><strong>Бухгалтеры и учёт.</strong> Запросы про проводки в 1С, КВР/КОСГУ, УСН, счёт 97 — это внутренние вопросы фирм, которые БГ уже купили.</div></li>
+          <li><span class="cut-num">4</span><div><strong>Те, кто уже получил гарантию.</strong> «Проверить БГ», «реестр банковских гарантий», «разместить БГ на СБ АСТ / Росэлторг / ЕИС» — им гарантия уже не нужна, они её проверяют или публикуют.</div></li>
+          <li><span class="cut-num">5</span><div><strong>Самостоятельные исследователи.</strong> «Реестр банков выдающих БГ по 44-ФЗ», «перечень Минфина», «аккредитованные банки» — люди хотят разобраться сами, без брокера.</div></li>
+          <li><span class="cut-num">6</span><div><strong>Студенты и учебные материалы.</strong> «Тесты», «выберите один ответ», курсовые, дипломные, лекции по банковским гарантиям.</div></li>
+          <li><span class="cut-num">7</span><div><strong>Соискатели и партнёры.</strong> «Работа брокером БГ», «партнёрская программа», «стать агентом», «вакансии». Не наши клиенты — они хотят у нас работать, а не купить.</div></li>
+          <li><span class="cut-num">8</span><div><strong>Инфозапросы.</strong> «Что такое банковская гарантия простыми словами», «как работает», «плюсы и минусы», «википедия», «гк рф ст.» — читают, не покупают.</div></li>
+          <li><span class="cut-num">9</span><div><strong>Совпадения по слову «гарантия».</strong> Гарантия на телефон / машину / ноутбук / технику, гарантия качества, гарантия здоровья — совсем другое значение слова.</div></li>
+          <li><span class="cut-num">10</span><div><strong>Смежные бренды.</strong> СПС «ГАРАНТ» (гарант.ру) и «КонсультантПлюс» — справочно-правовые системы, тоже не наши клиенты.</div></li>
+        </ul>
       </div>
-
-      <div class="n-card">
-        <div class="n-num">3</div>
-        <div class="n-body">
-          <h3>A/B-тест заголовков в самой широкой группе</h3>
-          <p>Группа «общая» (без указания закона) — самая широкая и с самым размытым интентом. Есть смысл тестировать разные УТП и заголовки, чтобы увеличить CTR и снизить CPC.</p>
-        </div>
-      </div>
-
-      <div class="n-card">
-        <div class="n-num">4</div>
-        <div class="n-body">
-          <h3>По желанию — расширение гео</h3>
-          <p>Тематика федеральная, спрос есть и за пределами городов-миллионников (сейчас 16 городов). Можно добавить областные центры и посмотреть отдачу.</p>
-        </div>
-      </div>
-
     </div>
   </div>
 </section>
